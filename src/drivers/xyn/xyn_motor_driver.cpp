@@ -26,7 +26,7 @@ XynMotorDriver::XynMotorDriver(uint16_t motor_id, const std::string& interface_t
 
     if (interface_type == "canfd" || interface_type == "ethercanfd") {
         comm_type_ = CommType::CANFD;
-        canfd_ = MotorsSocketCANFD::get(can_interface);
+        canfd_ = MotorsCANFD::get(can_interface);
 
         CanFdCbkFunc canfd_callback = std::bind(&XynMotorDriver::canfd_rx_cbk, this, std::placeholders::_1);
         canfd_->set_canfd_key_extractor([](const canfd_frame& frame) -> CanFdCbkId {

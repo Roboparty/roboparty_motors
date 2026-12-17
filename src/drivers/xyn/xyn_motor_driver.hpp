@@ -6,9 +6,11 @@
 #include <atomic>
 #include <shared_mutex>
 #include <string>
+#include <unordered_map>
+#include <vector>
 
 #include "motor_driver.hpp"
-#include "protocol/canfd/socket_canfd.hpp"
+#include "protocol/canfd_iso.hpp"
 // #include "protocol/ethercat_iso.hpp"
 #include "utils.hpp"
 
@@ -181,7 +183,7 @@ class XynMotorDriver : public MotorDriver {
 
     virtual void canfd_rx_cbk(const canfd_frame& rx_frame);
     // virtual void ethercat_rx_cbk(const ethercat_frame& rx_frame);
-    std::shared_ptr<MotorsSocketCANFD> canfd_;
+    std::shared_ptr<MotorsCANFD> canfd_;
     // std::shared_ptr<MotorsEthercat> ethercat_;
 
     inline static std::shared_mutex bus_registry_mutex_;

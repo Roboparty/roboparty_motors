@@ -1,3 +1,10 @@
+roboparty-motors (2.3.5-1) stable; urgency=medium
+
+  * XYN: use the generic MotorsCANFD transport (protocol/canfd_iso.hpp)
+    instead of the SocketCAN-only implementation.
+
+ -- RoboParty <2321901849@qq.com>  Thu, 17 Dec 2026 19:30:00 +0800
+
 roboparty-motors (2.3.4-1) stable; urgency=medium
 
   * LRO: add a classic CAN 2.0 transport (interface_type "can") alongside

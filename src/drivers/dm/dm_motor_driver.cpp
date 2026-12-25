@@ -192,12 +192,12 @@ void DmMotorDriver::can_rx_cbk(const can_frame& rx_frame) {
     pos_int = rx_frame.data[1] << 8 | rx_frame.data[2];
     spd_int = rx_frame.data[3] << 4 | (rx_frame.data[4] & 0xF0) >> 4;
     t_int = (rx_frame.data[4] & 0x0F) << 8 | rx_frame.data[5];
-    if ((rx_frame.data[0] & 0xF0) >> 4 > 7) {  // error code range from 8 to 15
-        error_id_ = (rx_frame.data[0] & 0xF0) >> 4;
-            if (logger_) {
-                logger_->error("can_interface: {0}\tmotor_id: {1}\terror_id: 0x{2:x}", can_interface_, motor_id_, (uint32_t)error_id_);
-            }
-        }
+    // Values below 8 are status bits. A healthy reply clears any earlier fault.
+    const auto status = rx_frame.data[0] >> 4;
+    error_id_ = status >= 8 ? status : 0;
+    if (error_id_ && logger_) {
+        logger_->error("can_interface: {0}\tmotor_id: {1}\terror_id: 0x{2:x}", can_interface_, motor_id_, (uint32_t)error_id_);
+    }
     motor_pos_ =
         range_map(pos_int, uint16_t(0), bitmax<uint16_t>(16), -limit_param_.PosMax, limit_param_.PosMax) + motor_zero_offset_;
     motor_spd_ =
